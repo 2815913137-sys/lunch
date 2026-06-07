@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>午饭搭子 Lunch Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">饭</div>
+        <div>
+          <strong>午饭搭子</strong>
+          <span>Lunch Buddy</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="home">首页选择</button>
+        <button class="nav-item" data-page="profile">我的午饭人设</button>
+        <button class="nav-item" data-page="search">附近搜寻</button>
+        <button class="nav-item" data-page="chat">邀约聊天</button>
+        <button class="nav-item" data-page="review">午饭评价</button>
+      </nav>
+      <div class="logic-card">
+        <p>交互主线</p>
+        <b>吃什么 → 和谁吃 → 匹配餐厅 → 邀约搭子 → 线下碰头 → 午后评价</b>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="page active" id="home">
+        <div class="hero food-bg">
+          <div class="pill">我的午饭人设</div>
+          <div class="hero-title">
+            <span>今天想</span>
+            <strong>吃点什么？</strong>
+          </div>
+          <label class="switch-line">
+            <span>和谁</span>
+            <input id="withPartner" type="checkbox" checked />
+            <i></i>
+          </label>
+          <div class="food-grid" id="foodGrid"></div>
+          <div class="cta-row">
+            <button class="btn ghost" id="randomFood">随机一下～</button>
+            <button class="btn primary" data-go="search">开始搜寻午饭</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="two-col">
+          <div class="profile-card">
+            <div class="avatar">👩🏻‍💻</div>
+            <div>
+              <h1>我的午饭人设</h1>
+              <p><b>昵称：</b>喵喵</p>
+              <p><b>入职公司：</b>xx设计</p>
+              <p><b>职业：</b>市场经理</p>
+              <p><b>年龄：</b>23</p>
+              <p><b>个人技能树：</b>Excel数据分析、探店不踩雷</p>
+              <p><b>想聊点什么：</b>个人职业规划、兴趣爱好</p>
+              <div class="tags">
+                <span>#火锅</span><span>#清淡</span><span>#粤菜</span><span>#偶尔麻辣</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>我收藏的午餐店铺</h2>
+            <div id="savedList" class="restaurant-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="search">
+        <div class="search-layout">
+          <div class="map-card">
+            <div class="map-layer">
+              <div class="radius"></div>
+              <button class="pin p1" data-restaurant="潮发潮汕牛肉店">潮发牛肉火锅</button>
+              <button class="pin p2" data-restaurant="栖贵黄贵州酸汤火锅">贵州酸汤火锅</button>
+              <button class="pin p3" data-restaurant="毕重山老火锅">毕重山老火锅</button>
+              <button class="pin p4" data-restaurant="胖喵胖喵">胖喵胖喵</button>
+            </div>
+            <div class="drawer">
+              <div class="handle"></div>
+              <div class="category-row" id="categoryRow"></div>
+              <div id="restaurantCard"></div>
+            </div>
+          </div>
+          <div class="match-card">
+            <div class="match-head">
+              <div class="avatar small">👨🏻‍🎨</div>
+              <div>
+                <h2>小卢 <span>XiaoLu ♂</span></h2>
+                <p>距离您150m</p>
+              </div>
+              <b>午休时间12:00-14:00</b>
+            </div>
+            <div class="match-info">
+              <p><b>公司：</b>xx科技</p>
+              <p><b>职业：</b>设计师</p>
+              <p><b>年龄：</b>24</p>
+              <p><b>个人技能树：</b>AIGC修图；产品建模</p>
+              <p><b>想聊点什么：</b>公司八卦、技能交换</p>
+            </div>
+            <div class="tags"><span>#清淡不辣</span><span>#广东菜</span><span>#轻食简餐</span><span>#好味性价比</span></div>
+            <div class="cta-row end">
+              <button class="btn ghost" id="changeBuddy">换一位</button>
+              <button class="btn primary" id="inviteBtn">发起邀约</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="chat">
+        <div class="chat-layout">
+          <div class="match-card slim">
+            <div class="match-head">
+              <div class="avatar small">👨🏻‍🎨</div>
+              <div><h2>小卢 <span>XiaoLu</span></h2><p>距离您150m</p></div>
+              <b>邀约成功 ✓</b>
+            </div>
+            <p class="success-text">和你的午饭搭子聊聊吧！</p>
+          </div>
+          <div class="chat-box">
+            <div class="bubble left">有什么想吃的午餐吗？</div>
+            <div class="bubble right card-bubble" id="sentRestaurant"></div>
+            <div class="chat-tools">
+              <button class="btn ghost" id="sendCurrent">发送当前餐厅</button>
+              <button class="btn ghost" id="sendSaved">发送收藏餐厅</button>
+              <button class="btn primary" data-go="review">午饭后评价</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="review">
+        <div class="review-card">
+          <h1>午饭结束后</h1>
+          <p>用轻量标签完成搭子评价、餐厅反馈与关系沉淀。</p>
+          <h2>搭子评价</h2>
+          <div class="rating-tags"><button>聊得舒服</button><button>准时靠谱</button><button>口味一致</button><button>下次还约</button><button>不太合适</button></div>
+          <h2>餐厅评价</h2>
+          <div class="rating-tags"><button>好吃</button><button>适合快吃</button><button>适合聊天</button><button>有点贵</button><button>收藏这家</button></div>
+          <div class="cta-row">
+            <button class="btn ghost">仅保留记录</button>
+            <button class="btn primary">交换联系方式</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
